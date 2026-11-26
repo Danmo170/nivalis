@@ -102,11 +102,14 @@ SALE 1 ---< INVENTORY_MOVEMENT   (referencia opcional)
 | inventory_movement                        | Libro mayor del stock                                   |
 | product_type, presentation, brand, flavor | Listas controladas                                      |
 
-Puntos a resolver en la Fase 3:
+Decisiones tomadas en la Fase 3:
 
-- Cómo garantizar que el sabor de un producto pertenezca a su marca
-  (RF-12): en el servicio, en la base de datos, o en ambos.
-- Si `product` guarda la marca directamente o la deduce del sabor.
+- RF-12 se garantiza por diseño: `product` guarda solo `flavor_id`
+  y la marca se deduce de `flavor.brand_id`. Así no puede haber un
+  producto con marca y sabor incoherentes.
+- `flavor` tiene una restricción única sobre (brand_id, name): una
+  marca no repite sabores, pero dos marcas sí pueden tener uno con el
+  mismo nombre.
 
 ## 6. Flujo de venta
 
@@ -154,5 +157,3 @@ Puntos a resolver en la Fase 3:
 - Bloqueo pesimista para el control de concurrencia.
 - Listas controladas como tablas.
 - Creación del primer ADMIN desde variable de entorno.
-
-
